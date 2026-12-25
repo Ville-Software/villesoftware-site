@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="hero" data-celestial="false">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ville Software — Independent Design &amp; Engineering Studio</title>
+  <meta name="description" content="Solid, dependable software built on hardened, time-tested foundations. Independent design &amp; engineering studio and steward of Ville UI." />
+  <meta property="og:title" content="Ville Software — Independent Design &amp; Engineering Studio" />
+  <meta property="og:description" content="Solid, dependable software that looks and feels right. Independent design &amp; engineering studio and steward of Ville UI." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://villesoftware.com/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/ville_logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+          document.documentElement.style.colorScheme = saved;
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "ProvidenceLocal";
+      src: url("./assets/fonts/Providence.woff2") format("woff2"),
+           url("./assets/fonts/Providence.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+      /* Dimmer, eye-friendly warm stone light canvas (uniform across page) */
+      --bg: #eeece6;
+      --surface: #f7f6f2;
+      --surface-subtle: #e6e3db;
+      --border: #dad6cc;
+      --border-strong: #c6c1b4;
+      --text: #1c1c1e;
+      --muted: #56544e;
+      --emerald: #25962b;
+      --emerald-soft: rgba(37, 150, 43, 0.09);
+      --emerald-border: rgba(37, 150, 43, 0.28);
+      --scene-gray: #848177;
+      --scene-opacity: 0.22;
+      --display-font: "Zilla Slab", Georgia, serif;
+      --body-font: "Inter", system-ui, -apple-system, sans-serif;
+      --villeui-font: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      --wordmark-font: "ProvidenceLocal", "Zilla Slab", Georgia, serif;
+      --max-w: 980px;
+      --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(#eeece6, #0d0e10);
+        --surface: light-dark(#f7f6f2, #15171a);
+        --surface-subtle: light-dark(#e6e3db, #1a1d21);
+        --border: light-dark(#dad6cc, #24272d);
+        --border-strong: light-dark(#c6c1b4, #363b44);
+        --text: light-dark(#1c1c1e, #f2f2ef);
+        --muted: light-dark(#56544e, #9fa3ab);
+        --emerald: light-dark(#25962b, #69d66c);
+        --emerald-soft: light-dark(rgba(37, 150, 43, 0.09), rgba(105, 214, 108, 0.12));
+        --emerald-border: light-dark(rgba(37, 150, 43, 0.28), rgba(105, 214, 108, 0.3));
+        --scene-gray: light-dark(#848177, #7d8590);
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d0e10; --surface: #15171a; --surface-subtle: #1a1d21;
+        --border: #24272d; --border-strong: #363b44;
+        --text: #f2f2ef; --muted: #9fa3ab;
+        --emerald: #69d66c; --emerald-soft: rgba(105, 214, 108, 0.12);
+        --emerald-border: rgba(105, 214, 108, 0.3);
+        --scene-gray: #7d8590;
+        --scene-opacity: 0.14;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d0e10; --surface: #15171a; --surface-subtle: #1a1d21;
+      --border: #24272d; --border-strong: #363b44;
+      --text: #f2f2ef; --muted: #9fa3ab;
+      --emerald: #69d66c; --emerald-soft: rgba(105, 214, 108, 0.12);
+      --emerald-border: rgba(105, 214, 108, 0.3);
+      --scene-gray: #7d8590;
+      --scene-opacity: 0.14;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --scene-opacity: 0.22;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      font-family: var(--body-font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main { flex: 1 0 auto; }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      inline-size: 100%;
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    /* Official Ville Software Wordmark (Providence -0.03em bold) */
+    .ville-wordmark {
+      font-family: var(--wordmark-font);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    /* =========================================================================
+       Header & Gradual Celestial Logo (Sun in Light Mode / Full Moon in Dark)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 30;
+      background: color-mix(in oklab, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.05rem;
+      flex-wrap: wrap;
+      transition: padding-block 780ms var(--ease-gentle);
+    }
+
+    :root[data-celestial="true"] .header-row {
+      padding-block: 1.25rem;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text);
+    }
+
+    /* Celestial stage: grows smoothly to give generous breathing room for rays / moon halo */
+    .brand-celestial {
+      position: relative;
+      inline-size: 32px;
+      block-size: 32px;
+      display: grid;
+      place-items: center;
+      transition: inline-size 780ms var(--ease-gentle), block-size 780ms var(--ease-gentle);
+    }
+
+    :root[data-celestial="true"] .brand-celestial {
+      inline-size: 66px;
+      block-size: 66px;
+    }
+
+    .brand-mark {
+      position: relative;
+      z-index: 2;
+      inline-size: 30px;
+      block-size: 30px;
+      display: block;
+      border-radius: 999px;
+      transition:
+        inline-size 780ms var(--ease-gentle),
+        block-size 780ms var(--ease-gentle),
+        box-shadow 900ms var(--ease-gentle),
+        filter 780ms var(--ease-gentle);
+    }
+
+    /* Grow one size (+8px: 30px -> 38px) when in Philosophy or Long Game sections */
+    :root[data-celestial="true"] .brand-mark {
+      inline-size: 38px;
+      block-size: 38px;
+    }
+
+    /* Light-mode solar ray ring (Ville UI green range colors) */
+    .celestial-sun-rays {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.58) rotate(-18deg);
+      transition: opacity 920ms var(--ease-gentle), transform 980ms var(--ease-gentle);
+    }
+
+    :root[data-celestial="true"] .celestial-sun-rays {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* Soft subtle sun crown behind the circular logo in light mode */
+    :root[data-celestial="true"] .brand-mark {
+      box-shadow: 0 0 0 4px rgba(72, 205, 74, 0.12), 0 0 14px 2px rgba(72, 205, 74, 0.16);
+    }
+
+    /* Dark-mode full moon luminous aura (replaces rays; same extra space) */
+    .celestial-moon-glow {
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.68);
+      background: radial-gradient(
+        circle,
+        rgba(244, 247, 252, 0.34) 0%,
+        rgba(220, 230, 246, 0.16) 44%,
+        rgba(192, 208, 232, 0.05) 68%,
+        transparent 78%
+      );
+      transition: opacity 950ms var(--ease-gentle), transform 980ms var(--ease-gentle);
+    }
+
+    .celestial-moon-glow::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 242, 252, 0.16);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .logo-invert { filter: invert(1); }
+      :root:not([data-theme="light"])[data-celestial="true"] .celestial-sun-rays {
+        opacity: 0;
+        transform: scale(0.65);
+      }
+      :root:not([data-theme="light"])[data-celestial="true"] .celestial-moon-glow {
+        opacity: 1;
+        transform: scale(1);
+      }
+      :root:not([data-theme="light"])[data-celestial="true"] .brand-mark {
+        filter: invert(1) brightness(1.04) contrast(0.96);
+        box-shadow:
+          0 0 0 1.5px rgba(244, 247, 252, 0.38),
+          0 0 18px 4px rgba(226, 236, 250, 0.30),
+          0 0 34px 8px rgba(188, 206, 232, 0.14);
+      }
+    }
+
+    :root[data-theme="dark"] .logo-invert { filter: invert(1); }
+    :root[data-theme="dark"][data-celestial="true"] .celestial-sun-rays {
+      opacity: 0;
+      transform: scale(0.65);
+    }
+    :root[data-theme="dark"][data-celestial="true"] .celestial-moon-glow {
+      opacity: 1;
+      transform: scale(1);
+    }
+    :root[data-theme="dark"][data-celestial="true"] .brand-mark {
+      filter: invert(1) brightness(1.04) contrast(0.96);
+      box-shadow:
+        0 0 0 1.5px rgba(244, 247, 252, 0.38),
+        0 0 18px 4px rgba(226, 236, 250, 0.30),
+        0 0 34px 8px rgba(188, 206, 232, 0.14);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.3rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a { transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.nav-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      color: var(--emerald);
+      font-weight: 500;
+    }
+    .nav-links a.nav-emerald:hover { opacity: 0.85; color: var(--emerald); }
+    .nav-villeui-logo {
+      inline-size: 16px;
+      block-size: 16px;
+      display: block;
+      flex: none;
+    }
+
+    .control-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.34rem 0.72rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+    /* =========================================================================
+       Shared Background Line Scenes (Same Size, Positioning, Green & Gray Lines)
+       ========================================================================= */
+    .scene-bg {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: none;
+      opacity: var(--scene-opacity);
+      transition: opacity 960ms var(--ease-gentle), transform 1050ms var(--ease-gentle);
+    }
+
+    /* Philosophy & Work scenes appear gradually only after the previous section is out of view */
+    .scene-bg--reveal {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    :root[data-scene="philosophy"] .scene-bg--mountains {
+      opacity: var(--scene-opacity);
+      transform: translateY(0);
+    }
+
+    :root[data-scene="work"] .scene-bg--field {
+      opacity: var(--scene-opacity);
+      transform: translateY(0);
+    }
+
+    /* Hero (Top Area — unchanged lines, generous breathing room for scroll transitions) */
+    .hero {
+      position: relative;
+      overflow: clip;
+      min-block-size: clamp(34rem, 76dvh, 48rem);
+      display: flex;
+      align-items: center;
+      padding-block: clamp(5rem, 11vh, 8rem) clamp(4.5rem, 10vh, 7rem);
+    }
+
+    .hero .wrap,
+    .section .wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      max-inline-size: 46rem;
+    }
+
+    .hero-eyebrow {
+      margin: 0 0 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      inline-size: 24px;
+      block-size: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #adb7ae 0%, #6cb170 55%, #2f9634 100%);
+      box-shadow:
+        inset 0 1.5px 2px rgba(18, 28, 20, 0.36),
+        inset 0 0 0 0.5px rgba(18, 28, 20, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .hero-eyebrow::before {
+        background: linear-gradient(180deg, #060907 0%, #1d4921 62%, #44b04a 100%);
+        box-shadow:
+          inset 0 1.5px 2.5px rgba(0, 0, 0, 0.90),
+          inset 0 0 0 0.5px rgba(105, 214, 108, 0.22),
+          0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+    }
+    :root[data-theme="dark"] .hero-eyebrow::before {
+      background: linear-gradient(180deg, #060907 0%, #1d4921 62%, #44b04a 100%);
+      box-shadow:
+        inset 0 1.5px 2.5px rgba(0, 0, 0, 0.90),
+        inset 0 0 0 0.5px rgba(105, 214, 108, 0.22),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .hero h1 {
+      margin: 0 0 1.45rem;
+      font-family: var(--display-font);
+      font-size: clamp(2.2rem, 4.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 0 0 2.5rem;
+      font-size: clamp(1.06rem, 1.8vw, 1.22rem);
+      color: var(--muted);
+      max-inline-size: 40rem;
+      line-height: 1.65;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      padding-block: 0.35rem;
+      border-block-end: 1px solid var(--border-strong);
+      transition: color 0.15s ease, border-color 0.15s ease, gap 0.15s ease;
+    }
+
+    .scroll-cue:hover {
+      color: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .scroll-cue svg {
+      inline-size: 16px;
+      block-size: 16px;
+      transition: transform 0.18s ease;
+    }
+
+    .scroll-cue:hover svg {
+      transform: translateY(3px);
+    }
+
+    /* Uniform Background Sections — extra vertical breathing room for clean section transitions */
+    .section {
+      position: relative;
+      overflow: clip;
+      padding-block: clamp(5.5rem, 11vh, 8.5rem);
+      border-block-start: 1px solid var(--border);
+      background: var(--bg);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section + .section {
+      border-block-start: none;
+    }
+
+    .section--scene {
+      min-block-size: clamp(38rem, 84dvh, 54rem);
+      display: flex;
+      align-items: center;
+      padding-block: clamp(6.5rem, 13vh, 9.5rem);
+    }
+
+    .section-title {
+      position: relative;
+      margin: 0 0 0.75rem;
+      padding-block-start: 1.05rem;
+      font-family: var(--display-font);
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+
+    /* Engraved / inset rounded groove with subtle Ville green inlay */
+    .section-title::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: 34px;
+      block-size: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #adb7ae 0%, #6cb170 55%, #2f9634 100%);
+      box-shadow:
+        inset 0 1.5px 2px rgba(18, 28, 20, 0.36),
+        inset 0 0 0 0.5px rgba(18, 28, 20, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .section-title::before {
+        background: linear-gradient(180deg, #060907 0%, #1d4921 62%, #44b04a 100%);
+        box-shadow:
+          inset 0 1.5px 2.5px rgba(0, 0, 0, 0.90),
+          inset 0 0 0 0.5px rgba(105, 214, 108, 0.22),
+          0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    :root[data-theme="dark"] .section-title::before {
+      background: linear-gradient(180deg, #060907 0%, #1d4921 62%, #44b04a 100%);
+      box-shadow:
+        inset 0 1.5px 2.5px rgba(0, 0, 0, 0.90),
+        inset 0 0 0 0.5px rgba(105, 214, 108, 0.22),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .section-lead {
+      margin: 0 0 2.5rem;
+      font-size: 1.03rem;
+      color: var(--muted);
+      max-inline-size: 42rem;
+    }
+
+    /* 3-Box Grid (CSS Subgrid keeps all titles & paragraphs aligned at identical baselines/heights) */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: 1.65rem;
+    }
+
+    /* Locked Option 5: Neumorphic Emboss + Subtle Ville Green Base Rim */
+    .pillar-card {
+      position: relative;
+      background: linear-gradient(148deg, #faf9f6 0%, #ebe9e2 100%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 14px;
+      padding: 1.75rem;
+      grid-row: span 2;
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 0.75rem;
+      align-items: start;
+      box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, 0.90),
+        -5px -5px 12px rgba(255, 255, 255, 0.72),
+        -1.5px 2px 0 0 color-mix(in oklab, var(--emerald) 68%, var(--bg)),
+        6px 7px 15px rgba(154, 150, 138, 0.36);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .pillar-card {
+        background: linear-gradient(148deg, #1b1e22 0%, #121417 100%);
+        border-color: rgba(255, 255, 255, 0.06);
+        box-shadow:
+          inset 1px 1px 2px rgba(255, 255, 255, 0.08),
+          -5px -5px 12px rgba(255, 255, 255, 0.035),
+          -1.5px 2px 0 0 color-mix(in oklab, var(--emerald) 55%, var(--bg)),
+          6px 8px 18px rgba(0, 0, 0, 0.78);
+      }
+    }
+
+    :root[data-theme="dark"] .pillar-card {
+      background: linear-gradient(148deg, #1b1e22 0%, #121417 100%);
+      border-color: rgba(255, 255, 255, 0.06);
+      box-shadow:
+        inset 1px 1px 2px rgba(255, 255, 255, 0.08),
+        -5px -5px 12px rgba(255, 255, 255, 0.035),
+        -1.5px 2px 0 0 color-mix(in oklab, var(--emerald) 55%, var(--bg)),
+        6px 8px 18px rgba(0, 0, 0, 0.78);
+    }
+
+    .pillar-card h3 {
+      margin: 0;
+      font-family: var(--display-font);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Ville UI Feature Card — Integrating Scenario D (Open Graph Social Card Specimen) */
+    .action-card {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid rgba(105, 214, 108, 0.24);
+      background:
+        radial-gradient(circle at 86% 24%, rgba(72, 205, 74, 0.20), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(37, 150, 43, 0.15), transparent 48%),
+        #0b0d10;
+      color: #f4f4f5;
+      padding: clamp(1.85rem, 4.5vw, 3rem);
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      gap: 1.85rem;
+      font-family: var(--villeui-font);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.32);
+    }
+
+    .action-contours {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .action-top,
+    .action-main,
+    .action-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .action-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .action-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.72rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: #f4f4f5;
+    }
+
+    .action-brand img {
+      inline-size: 36px;
+      block-size: 36px;
+      display: block;
+    }
+
+    .action-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: #69d66c;
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid rgba(105, 214, 108, 0.32);
+      background: rgba(105, 214, 108, 0.11);
+    }
+
+    .action-main h3 {
+      margin: 0 0 0.75rem;
+      font-family: var(--villeui-font);
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      max-inline-size: 28ch;
+      color: #ffffff;
+    }
+
+    .action-main p {
+      margin: 0;
+      font-size: 1rem;
+      color: #b4babf;
+      max-inline-size: 46ch;
+      line-height: 1.6;
+    }
+
+    .action-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-block-start: 0.25rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      background: #48cd4a;
+      color: #091a0a;
+      transition: opacity 0.15s ease;
+    }
+    .action-btn:hover { opacity: 0.9; }
+
+    .action-steward {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: #9ca3af;
+    }
+
+    .action-steward img {
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: 999px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Contact / Reach Us Channel (GitHub) */
+    .contact-wrap {
+      max-inline-size: 48rem;
+    }
+
+    .reach-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-block-start: 2rem;
+    }
+
+    .reach-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-inline-size: min(100%, 24rem);
+      padding: 1.15rem 1.35rem;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+    }
+
+    .reach-item:hover {
+      border-color: var(--emerald-border);
+      transform: translateY(-1px);
+    }
+
+    .reach-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.95rem;
+      min-inline-size: 0;
+    }
+
+    .reach-logo {
+      inline-size: 42px;
+      block-size: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .reach-logo svg {
+      inline-size: 22px;
+      block-size: 22px;
+      display: block;
+    }
+
+    .reach-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      min-inline-size: 0;
+    }
+
+    .reach-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .reach-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .reach-arrow {
+      font-size: 1rem;
+      color: var(--emerald);
+      flex: none;
+      transition: transform 150ms ease;
+    }
+
+    .reach-item:hover .reach-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 820px) {
+      .pillar-grid,
+      .reach-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        row-gap: 1.25rem;
+      }
+      .pillar-card {
+        grid-row: auto;
+        grid-template-rows: auto;
+      }
+      .section--scene {
+        min-block-size: auto;
+        display: block;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-row">
+      <a class="brand-lockup" href="#top" aria-label="Ville Software home">
+        <span class="brand-celestial">
+          <!-- Light Mode: Subtle Ville UI green-range sun rays -->
+          <svg class="celestial-sun-rays" viewBox="0 0 72 72" fill="none" stroke-linecap="round" aria-hidden="true">
+            <line x1="36.0" y1="12.8" x2="36.0" y2="4.2" stroke="#25962b" stroke-width="1.75" opacity="0.92" />
+            <line x1="47.6" y1="15.91" x2="50.2" y2="11.4" stroke="#48cd4a" stroke-width="1.35" opacity="0.72" />
+            <line x1="56.09" y1="24.4" x2="63.54" y2="20.1" stroke="#69d66c" stroke-width="1.75" opacity="0.92" />
+            <line x1="59.2" y1="36.0" x2="64.4" y2="36.0" stroke="#30a133" stroke-width="1.35" opacity="0.72" />
+            <line x1="56.09" y1="47.6" x2="63.54" y2="51.9" stroke="#54d056" stroke-width="1.75" opacity="0.92" />
+            <line x1="47.6" y1="56.09" x2="50.2" y2="60.6" stroke="#8bdf8e" stroke-width="1.35" opacity="0.72" />
+            <line x1="36.0" y1="59.2" x2="36.0" y2="67.8" stroke="#25962b" stroke-width="1.75" opacity="0.92" />
+            <line x1="24.4" y1="56.09" x2="21.8" y2="60.6" stroke="#48cd4a" stroke-width="1.35" opacity="0.72" />
+            <line x1="15.91" y1="47.6" x2="8.46" y2="51.9" stroke="#69d66c" stroke-width="1.75" opacity="0.92" />
+            <line x1="12.8" y1="36.0" x2="7.6" y2="36.0" stroke="#30a133" stroke-width="1.35" opacity="0.72" />
+            <line x1="15.91" y1="24.4" x2="8.46" y2="20.1" stroke="#54d056" stroke-width="1.75" opacity="0.92" />
+            <line x1="24.4" y1="15.91" x2="21.8" y2="11.4" stroke="#8bdf8e" stroke-width="1.35" opacity="0.72" />
+          </svg>
+          <!-- Dark Mode: Luminous full-moon halo (same extra space, no rays) -->
+          <span class="celestial-moon-glow" aria-hidden="true"></span>
+          <img class="logo-invert brand-mark" src="./assets/ville_logo.svg" alt="Ville Software" width="30" height="30" />
+        </span>
+      </a>
+
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#philosophy">Philosophy</a>
+          <a href="#work">How We Help</a>
+          <a class="nav-emerald" href="#action">
+            <img class="nav-villeui-logo" src="./assets/villeui_logo.svg" alt="" width="16" height="16" />
+            <span>Ville UI</span>
+          </a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="control-pills">
+          <button class="pill-btn" id="themeBtn" type="button">Light / Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Top Area (Unchanged contour lines) -->
+    <section id="top" class="hero">
+      <svg class="scene-bg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke-width="1.1">
+          <path stroke="var(--emerald)" d="M 460 490 Q 740 340 940 390 T 1260 210" />
+          <path stroke="var(--emerald)" d="M 520 520 Q 790 385 985 430 T 1280 265" />
+          <path stroke="var(--emerald)" d="M 590 545 Q 845 430 1035 470 T 1290 325" />
+          <path stroke="var(--scene-gray)" d="M 390 455 Q 690 295 895 350 T 1245 155" opacity="0.72" />
+        </g>
+      </svg>
+      <div class="wrap">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">Independent design &amp; engineering studio</p>
+          <h1>Solid, dependable software that looks and feels... right.</h1>
+          <p class="hero-sub">
+            We believe the best and most enduring solutions can only come from a hardened and time-tested foundation.
+          </p>
+          <a class="scroll-cue" href="#philosophy">
+            <span>Continue to learn why</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <polyline points="19 12 12 19 5 12" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Our philosophy (Generic mountain range background in matching green & gray lines) -->
+    <section id="philosophy" class="section section--scene">
+      <svg class="scene-bg scene-bg--reveal scene-bg--mountains" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Distant background range (gray lines) -->
+          <path stroke="var(--scene-gray)" stroke-width="1.0" opacity="0.72"
+            d="M 375 395 L 525 292 L 620 330 L 768 212 L 868 265 L 1045 158 L 1260 278" />
+          <path stroke="var(--scene-gray)" stroke-width="0.95" opacity="0.52"
+            d="M 415 418 L 545 326 L 635 358 L 775 248 L 875 296 L 1048 194 L 1265 312" />
+
+          <!-- Primary West Texas-style mountain ridge (green lines) -->
+          <path stroke="var(--emerald)" stroke-width="1.25"
+            d="M 420 478 L 572 348 L 656 382 L 856 176 L 948 256 L 1038 218 L 1268 378" />
+          <!-- Slope contour ribbons following the ridge flank -->
+          <path stroke="var(--emerald)" stroke-width="1.05" opacity="0.82"
+            d="M 472 505 Q 645 385 775 360 T 1048 282 T 1275 415" />
+          <path stroke="var(--emerald)" stroke-width="1.0" opacity="0.65"
+            d="M 545 525 Q 725 420 865 395 T 1110 340 T 1285 452" />
+
+          <!-- Subtle ridgeline creases descending from peaks (gray lines) -->
+          <path stroke="var(--scene-gray)" stroke-width="0.95" opacity="0.62"
+            d="M 856 176 Q 828 258 776 348 M 856 176 Q 890 250 936 322 M 1038 218 Q 1022 288 986 358 M 572 348 Q 596 400 622 452" />
+
+          <!-- Foreground foothill sweep (gray line) -->
+          <path stroke="var(--scene-gray)" stroke-width="1.05" opacity="0.72"
+            d="M 465 518 Q 720 422 945 456 T 1285 382" />
+        </g>
+      </svg>
+
+      <div class="wrap">
+        <h2 class="section-title">Our philosophy</h2>
+        <p class="section-lead">
+          Good work begins long before any tool is chosen. These are the convictions that guide every decision we make — and shape the craft behind what we build.
+        </p>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <h3>Steadily holding the highest ground</h3>
+            <p>
+              Real strength rarely needs to announce itself. We aim for steady, disciplined standards that earn confidence through reliability rather than noise or spectacle.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>Built on an enduring foundation</h3>
+            <p>
+              What lasts is decided by what rests beneath it. When the groundwork is solid and honest, you can keep growing for years without tearing everything down to start again.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>Far deeper than it looks</h3>
+            <p>
+              Purposeful simplicity on the surface is the hardest part of the craft. Clean, welcoming exteriors should invite people in — backed by real depth and resilience underneath.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: How We Help (Empty football field from high diagonal bleacher angle in matching green & gray lines) -->
+    <section id="work" class="section section--scene">
+      <svg class="scene-bg scene-bg--reveal scene-bg--field" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Outer field apron / perimeter (gray) -->
+          <path stroke="var(--scene-gray)" stroke-width="0.95" opacity="0.62"
+            d="M 750.9 678.9 L 1208.9 248.5 L 945.1 200.2 L 381.9 429.8 Z" />
+
+          <!-- Subtle sideline coaching boundary rails (gray) -->
+          <path stroke="var(--scene-gray)" stroke-width="0.9" opacity="0.55"
+            d="M 971.3 440.0 L 1121.5 307.9 M 662.1 326.0 L 855.0 244.9" />
+
+          <!-- 5-yard intermediate transverse lines (gray) -->
+          <path stroke="var(--scene-gray)" stroke-width="0.85" opacity="0.62"
+            d="M 856.5 520.2 L 556.6 377.7 M 911.1 473.9 L 617.1 351.8 M 957.2 434.8 L 670.3 329.0 M 996.7 401.4 L 717.5 308.8 M 1030.8 372.5 L 759.6 290.8 M 1060.6 347.2 L 797.5 274.6 M 1086.8 325.0 L 831.6 260.0 M 1110.1 305.2 L 862.6 246.7 M 1130.9 287.6 L 890.9 234.6 M 1149.7 271.7 L 916.7 223.6" />
+
+          <!-- Perspective-projected hash marks (gray) -->
+          <path stroke="var(--scene-gray)" stroke-width="0.8" opacity="0.62"
+            d="M 721.3 477.8 L 710.9 472.6 M 734.4 469.3 L 724.0 464.3 M 747.0 461.1 L 736.7 456.3 M 759.3 453.2 L 749.0 448.5 M 782.6 438.1 L 772.5 433.7 M 793.8 430.9 L 783.6 426.7 M 804.6 424.0 L 794.5 419.8 M 815.0 417.2 L 805.0 413.2 M 835.1 404.2 L 825.2 400.5 M 844.6 398.1 L 834.8 394.4 M 854.0 392.0 L 844.2 388.5 M 863.0 386.2 L 853.3 382.7 M 880.4 375.0 L 870.8 371.7 M 888.7 369.6 L 879.1 366.4 M 896.8 364.3 L 887.3 361.2 M 904.7 359.2 L 895.3 356.2 M 919.9 349.4 L 910.6 346.5 M 927.2 344.7 L 918.0 341.9 M 934.3 340.1 L 925.2 337.3 M 941.3 335.6 L 932.2 332.9 M 954.7 326.9 L 945.7 324.4 M 961.2 322.7 L 952.2 320.2 M 967.5 318.6 L 958.6 316.2 M 973.7 314.7 L 964.8 312.3 M 985.6 306.9 L 976.9 304.7 M 991.3 303.2 L 982.7 301.0 M 997.0 299.6 L 988.4 297.4 M 1002.5 296.0 L 994.0 293.9 M 1013.2 289.1 L 1004.7 287.1 M 1018.3 285.8 L 1010.0 283.8 M 1023.4 282.5 L 1015.1 280.6 M 1028.3 279.3 L 1020.1 277.4 M 1037.9 273.1 L 1029.8 271.3 M 1042.6 270.1 L 1034.5 268.3 M 1047.2 267.1 L 1039.1 265.4 M 1051.6 264.2 L 1043.6 262.5 M 1060.3 258.6 L 1052.4 257.0 M 1064.6 255.9 L 1056.7 254.3 M 1068.7 253.2 L 1060.9 251.6 M 1072.8 250.6 L 1065.0 249.0 M 621.9 428.4 L 613.4 424.2 M 635.2 421.5 L 626.7 417.4 M 648.2 414.8 L 639.7 410.9 M 660.7 408.3 L 652.3 404.5 M 684.8 395.9 L 676.3 392.2 M 696.3 389.9 L 687.9 386.4 M 707.5 384.1 L 699.1 380.7 M 718.4 378.5 L 710.0 375.2 M 739.3 367.7 L 731.0 364.5 M 749.3 362.5 L 741.0 359.4 M 759.1 357.4 L 750.8 354.4 M 768.6 352.5 L 760.4 349.6 M 787.0 343.0 L 778.8 340.2 M 795.8 338.5 L 787.7 335.7 M 804.4 334.0 L 796.3 331.3 M 812.8 329.6 L 804.8 327.1 M 829.0 321.3 L 821.1 318.8 M 836.9 317.2 L 828.9 314.8 M 844.5 313.3 L 836.6 310.9 M 852.0 309.4 L 844.1 307.1 M 866.4 301.9 L 858.6 299.7 M 873.4 298.3 L 865.7 296.1 M 880.3 294.8 L 872.5 292.7 M 886.9 291.3 L 879.3 289.2 M 899.9 284.6 L 892.3 282.6 M 906.2 281.4 L 898.6 279.4 M 912.3 278.2 L 904.8 276.3 M 918.3 275.1 L 910.9 273.2 M 930.0 269.0 L 922.6 267.2 M 935.7 266.1 L 928.3 264.3 M 941.2 263.2 L 933.9 261.5 M 946.7 260.4 L 939.4 258.7 M 957.2 254.9 L 950.0 253.3 M 962.4 252.3 L 955.2 250.7 M 967.4 249.7 L 960.3 248.1 M 972.4 247.1 L 965.3 245.6 M 982.0 242.1 L 975.0 240.6 M 986.7 239.7 L 979.7 238.3 M 991.3 237.3 L 984.4 235.9 M 995.8 235.0 L 988.9 233.6" />
+
+          <!-- 10-yard lines (green) -->
+          <path stroke="var(--emerald)" stroke-width="1.05" opacity="0.84"
+            d="M 885.0 496.0 L 587.8 364.3 M 935.1 453.6 L 644.5 340.0 M 977.7 417.5 L 694.6 318.6 M 1014.3 386.4 L 739.2 299.6 M 1074.1 335.8 L 815.0 267.1 M 1098.8 314.8 L 847.5 253.2 M 1120.8 296.2 L 877.1 240.5 M 1140.5 279.4 L 904.1 229.0" />
+
+          <!-- Goal lines & 50-yard midfield line (green) -->
+          <path stroke="var(--emerald)" stroke-width="1.2"
+            d="M 825.2 546.7 L 523.1 392.0 M 1046.2 359.4 L 779.0 282.5 M 1158.3 264.4 L 928.9 218.4" />
+
+          <!-- Main sidelines & endlines (green) -->
+          <path stroke="var(--emerald)" stroke-width="1.25"
+            d="M 752.5 608.3 L 1174.5 250.7 L 951.7 208.6 L 448.5 423.9 Z" />
+
+          <!-- American football field goal posts on both endlines (3D perspective-projected) -->
+          <!-- Gooseneck support posts (gray) -->
+          <path stroke="var(--scene-gray)" stroke-width="1.4" opacity="0.88"
+            d="M 559.6 509.1 L 556.2 492.7 L 569.6 474.6 M 1057.4 226.0 L 1058.2 216.9 L 1055.1 213.5" />
+          <!-- Crossbars & uprights (green) -->
+          <path stroke="var(--emerald)" stroke-width="1.35"
+            d="M 580.3 425.2 L 591.9 487.5 L 548.4 462.3 L 535.8 402.2 M 1074.8 182.7 L 1071.6 216.4 L 1039.1 210.6 L 1041.6 177.6" />
+        </g>
+      </svg>
+
+      <div class="wrap">
+        <h2 class="section-title">Thoughtful engineering for teams playing the long game.</h2>
+        <p class="section-lead">
+          Ville partners with engineering teams who want cleaner codebases, clearer architecture, and software that still makes sense years from now.
+        </p>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <h3>Modernize existing apps</h3>
+            <p>
+              Move long-lived web applications forward piece by piece — without freezing feature work or betting the company on a risky rewrite.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>Build durable web products</h3>
+            <p>
+              Design and deliver full-stack web applications and data tools grounded in standard web foundations that outlast framework trends.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>Guide AI-assisted workflows</h3>
+            <p>
+              Put clear structure, living documentation, and automated checks in place so AI coding tools produce work your engineers trust.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Ville UI — Who and what we are in action (left as-is) -->
+    <section id="action" class="section">
+      <div class="wrap">
+        <h2 class="section-title">Who and what we are in action</h2>
+        <p class="section-lead">
+          Our flagship open-source project is living proof of our approach — simple and approachable on the outside, engineered for endurance underneath.
+        </p>
+
+        <article class="action-card">
+          <svg class="action-contours" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="none" stroke="#69d66c" stroke-width="1.5" d="M -50 520 Q 240 410 520 470 T 1260 360" />
+            <path fill="none" stroke="#69d66c" stroke-width="1.2" d="M -50 560 Q 280 440 580 500 T 1260 410" />
+            <path fill="none" stroke="#69d66c" stroke-width="1" d="M -50 600 Q 320 480 640 535 T 1260 465" />
+          </svg>
+
+          <div class="action-top">
+            <div class="action-brand">
+              <img src="./assets/villeui_logo.svg" alt="Ville UI logo" width="36" height="36" />
+              <span>Ville UI</span>
+            </div>
+            <span class="action-tag">Open Source · MIT</span>
+          </div>
+
+          <div class="action-main">
+            <h3>A web UI toolkit built directly on HTML and CSS.</h3>
+            <p>
+              Write clear JavaScript once, keep your interfaces readable, and switch visual design systems whenever your product needs to fit a new home — with zero proprietary layers standing between you and the browser.
+            </p>
+          </div>
+
+          <div class="action-bottom">
+            <a class="action-btn" href="https://villeui.com">Visit Ville UI →</a>
+            <span class="action-steward">
+              <img src="./assets/ville_logo_green_tinge.png" alt="" width="20" height="20" />
+              <span>Stewarded by Ville Software</span>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Contact -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="contact-wrap">
+          <h2 class="section-title">Have an application worth caring for?</h2>
+          <p class="section-lead" style="margin-block-end: 0;">
+            Whether you are planning a gradual modernization, a new product, or an architecture review, you can reach us through the contact methods on our GitHub organization page.
+          </p>
+
+          <div class="reach-grid" aria-label="Contact Ville Software on GitHub">
+            <a class="reach-item" href="https://github.com/Ville-Software" target="_blank" rel="noopener">
+              <span class="reach-main">
+                <span class="reach-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </span>
+                <span class="reach-copy">
+                  <span class="reach-label">Ville Software on GitHub</span>
+                  <span class="reach-value">https://github.com/Ville-Software</span>
+                </span>
+              </span>
+              <span class="reach-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="brand-lockup">
+        <img class="logo-invert" src="./assets/ville_logo.svg" alt="" width="20" height="20" />
+        <span class="ville-wordmark" style="font-size: 1.05rem;">Ville Software</span>
+        <span style="margin-inline-start: 0.4rem;">© 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://villeui.com">Ville UI</a>
+        <a href="https://villeui.com/docs/get-started.html">Docs</a>
+        <a href="https://github.com/Ville-Software" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeBtn');
+      var header = document.getElementById('siteHeader');
+      var topSection = document.getElementById('top');
+      var philosophySection = document.getElementById('philosophy');
+      var workSection = document.getElementById('work');
+
+      themeBtn.addEventListener('click', function () {
+        var cur = root.dataset.theme;
+        var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = dark ? 'light' : 'dark';
+        root.dataset.theme = next;
+        root.style.colorScheme = next;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = next;
+        try { localStorage.setItem('color-scheme', next); } catch (e) {}
+      });
+
+      // Gradual scroll-driven scene transitions triggered strictly once the previous section leaves view
+      var rafId = 0;
+
+      function updateScene() {
+        rafId = 0;
+        var headerBottom = header ? header.getBoundingClientRect().bottom : 72;
+        var threshold = headerBottom + 18;
+
+        var topRect = topSection.getBoundingClientRect();
+        var philRect = philosophySection.getBoundingClientRect();
+        var workRect = workSection.getBoundingClientRect();
+
+        var nextScene = 'hero';
+        var nextCelestial = 'false';
+
+        if (topRect.bottom > threshold) {
+          // Top Area still in view -> resting header & Top Area contour lines
+          nextScene = 'hero';
+          nextCelestial = 'false';
+        } else if (philRect.bottom > threshold) {
+          // Top Area is out of view -> Our philosophy mountain scene + celestial logo
+          nextScene = 'philosophy';
+          nextCelestial = 'true';
+        } else if (workRect.bottom > threshold) {
+          // Our philosophy is out of view -> Empty football field scene + celestial logo
+          nextScene = 'work';
+          nextCelestial = 'true';
+        } else {
+          // All other sections left as-is -> smoothly return header to resting state
+          nextScene = 'rest';
+          nextCelestial = 'false';
+        }
+
+        if (root.dataset.scene !== nextScene) {
+          root.dataset.scene = nextScene;
+        }
+        if (root.dataset.celestial !== nextCelestial) {
+          root.dataset.celestial = nextCelestial;
+        }
+      }
+
+      function scheduleUpdate() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateScene);
+        }
+      }
+
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate, { passive: true });
+      updateScene();
+    })();
+  </script>
+</body>
+</html>
