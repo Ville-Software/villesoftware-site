@@ -6,10 +6,19 @@
   <meta name="color-scheme" content="light dark" />
   <title>Ville Software — Independent Design &amp; Engineering Studio</title>
   <meta name="description" content="Solid, dependable software built on hardened, time-tested foundations. Independent design &amp; engineering studio and steward of Ville UI." />
+  <link rel="canonical" href="https://villesoftware.com/" />
   <meta property="og:title" content="Ville Software — Independent Design &amp; Engineering Studio" />
   <meta property="og:description" content="Solid, dependable software that looks and feels right. Independent design &amp; engineering studio and steward of Ville UI." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://villesoftware.com/" />
+  <meta property="og:image" content="https://villesoftware.com/assets/og-villesoftware.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ville Software — Independent Design &amp; Engineering Studio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ville Software — Independent Design &amp; Engineering Studio" />
+  <meta name="twitter:description" content="Solid, dependable software built on hardened, time-tested foundations. Independent design &amp; engineering studio and steward of Ville UI." />
+  <meta name="twitter:image" content="https://villesoftware.com/assets/og-villesoftware.png" />
   <link rel="icon" type="image/svg+xml" href="./assets/ville_logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,6 +57,8 @@
       --text: #1c1c1e;
       --muted: #56544e;
       --emerald: #25962b;
+      --emerald-text: #1b7420;
+      --emerald-text-hover: #145918;
       --emerald-soft: rgba(37, 150, 43, 0.09);
       --emerald-border: rgba(37, 150, 43, 0.28);
       --scene-gray: #848177;
@@ -70,6 +81,8 @@
         --text: light-dark(#1c1c1e, #f2f2ef);
         --muted: light-dark(#56544e, #9fa3ab);
         --emerald: light-dark(#25962b, #69d66c);
+        --emerald-text: light-dark(#1b7420, #69d66c);
+        --emerald-text-hover: light-dark(#145918, #87e48a);
         --emerald-soft: light-dark(rgba(37, 150, 43, 0.09), rgba(105, 214, 108, 0.12));
         --emerald-border: light-dark(rgba(37, 150, 43, 0.28), rgba(105, 214, 108, 0.3));
         --scene-gray: light-dark(#848177, #7d8590);
@@ -81,7 +94,7 @@
         --bg: #0d0e10; --surface: #15171a; --surface-subtle: #1a1d21;
         --border: #24272d; --border-strong: #363b44;
         --text: #f2f2ef; --muted: #9fa3ab;
-        --emerald: #69d66c; --emerald-soft: rgba(105, 214, 108, 0.12);
+        --emerald: #69d66c; --emerald-text: #69d66c; --emerald-text-hover: #87e48a; --emerald-soft: rgba(105, 214, 108, 0.12);
         --emerald-border: rgba(105, 214, 108, 0.3);
         --scene-gray: #7d8590;
         --scene-opacity: 0.14;
@@ -93,7 +106,7 @@
       --bg: #0d0e10; --surface: #15171a; --surface-subtle: #1a1d21;
       --border: #24272d; --border-strong: #363b44;
       --text: #f2f2ef; --muted: #9fa3ab;
-      --emerald: #69d66c; --emerald-soft: rgba(105, 214, 108, 0.12);
+      --emerald: #69d66c; --emerald-text: #69d66c; --emerald-text-hover: #87e48a; --emerald-soft: rgba(105, 214, 108, 0.12);
       --emerald-border: rgba(105, 214, 108, 0.3);
       --scene-gray: #7d8590;
       --scene-opacity: 0.14;
@@ -317,10 +330,10 @@
       display: inline-flex;
       align-items: center;
       gap: 0.38rem;
-      color: var(--emerald);
+      color: var(--emerald-text);
       font-weight: 500;
     }
-    .nav-links a.nav-emerald:hover { opacity: 0.85; color: var(--emerald); }
+    .nav-links a.nav-emerald:hover { color: var(--emerald-text-hover); }
     .nav-villeui-logo {
       inline-size: 16px;
       block-size: 16px;
@@ -468,8 +481,8 @@
     }
 
     .scroll-cue:hover {
-      color: var(--emerald);
-      border-color: var(--emerald);
+      color: var(--emerald-text);
+      border-color: var(--emerald-text);
     }
 
     .scroll-cue svg {
@@ -823,7 +836,7 @@
 
     .reach-arrow {
       font-size: 1rem;
-      color: var(--emerald);
+      color: var(--emerald-text);
       flex: none;
       transition: transform 150ms ease;
     }
